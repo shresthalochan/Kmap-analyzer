@@ -93,3 +93,28 @@ export function verifyGroups({ patterns, variableCount, form, ones, dontCares })
   if(uncovered.length)errors.push(`Required ${form==='sop'?'1':'0'} minterm(s) not covered: ${uncovered.join(', ')}.`);
   return {valid:errors.length===0,errors,uncovered:[...uncovered]};
 }
+
+
+// Identify whether a selected set is exactly one Boolean cube.
+// This also handles K-map wraparound because membership is checked in binary
+// minterm space rather than by screen-row/column adjacency.
+export function identifyCube({ selectedMinterms, variableCount, allowedMinterms, requiredMinterms }) {
+  const selected = new Set(selectedMinterms);
+  const allowed = new Set(allowedMinterms);
+  const required = new Set(requiredMinterms);
+  if (!selected.size || [...selected].some(m => !Number.isInteger(m) || m < 0 || m >= 2 ** variableCount)) return null;
+  if ([...selected].some(m => !allowed.has(m)) || ![...selected].some(m => required.has(m))) return null;
+
+  function* patterns(pos, prefix = '') {
+    if (pos === variableCount) { yield prefix; return; }
+    for (const bit of ['0', '1', '-']) yield* patterns(pos + 1, prefix + bit);
+  }
+  for (const pattern of patterns(0)) {
+    const members = Array.from({ length: 2 ** variableCount }, (_, m) => m)
+      .filter(m => cubeCovers(pattern, m, variableCount));
+    if (members.length === selected.size && members.every(m => selected.has(m))) {
+      return { pattern, members };
+    }
+  }
+  return null;
+}

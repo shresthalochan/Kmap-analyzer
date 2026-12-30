@@ -40,6 +40,29 @@
       <p class="hint">Tap a cell to cycle through 0 → 1 → X. Editing the map updates the function input.</p>
       <div id="kmap-container" class="map-wrap"><p class="empty-state">Generate a map to begin.</p></div>
       <div class="legend"><span><i class="swatch one"></i>1 · Required ON</span><span><i class="swatch zero"></i>0 · OFF</span><span><i class="swatch dc"></i>X · Don't-care</span></div>
+      <div class="group-tools">
+        <div class="group-tool-heading"><h3>Automatic visual groups</h3><label class="inline-check"><input id="show-auto-groups" type="checkbox" checked> Show groups on map</label></div>
+        <div class="group-control-grid">
+          <label>Form<select id="visual-form"><option value="sop">SOP</option><option value="pos">POS</option></select></label>
+          <label>Minimum solution<select id="visual-solution"><option value="0">Solution 1</option></select></label>
+        </div>
+        <p class="hint">Each colour identifies one solver-generated implicant or maxterm group. Multiple outlines indicate overlapping groups.</p>
+        <hr>
+        <div class="group-tool-heading"><h3>Manual grouping</h3><span id="manual-selection-count" class="solution-meta">0 cell(s) selected</span></div>
+        <div class="group-control-grid">
+          <label>Group for<select id="manual-form"><option value="sop">SOP · group 1s and Xs</option><option value="pos">POS · group 0s and Xs</option></select></label>
+          <div class="manual-mode-control"><span class="field-label">Selection mode</span><button class="secondary" id="manual-mode-btn" type="button">Select cells</button></div>
+        </div>
+        <p class="hint" id="manual-instructions">Select cells mode is off. Normal cell taps edit 0 / 1 / X values.</p>
+        <div class="actions group-actions">
+          <button class="primary" id="create-manual-group-btn" type="button" disabled>Create group from selection</button>
+          <button class="secondary" id="clear-selection-btn" type="button" disabled>Clear selection</button>
+          <button class="secondary" id="clear-manual-groups-btn" type="button">Clear manual groups</button>
+        </div>
+        <div id="manual-groups-list" class="manual-groups-list"></div>
+        <button class="secondary" id="validate-manual-groups-btn" type="button">Validate manual grouping</button>
+        <div id="manual-group-report" class="report" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="results-grid" id="results-panel">

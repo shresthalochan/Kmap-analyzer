@@ -1,6 +1,6 @@
 # K-Map Analyzer
 
-An educational, client-side Karnaugh map solver and answer-verification workbench. The initial implementation supports 2–6 variables, don't-care minterms, SOP/POS minimization, alternative minimum covers, Boolean expression verification, and group-pattern verification.
+An educational, client-side Karnaugh map solver and answer-verification workbench. It supports 2–6 variables, don't-care minterms, SOP/POS minimization, alternative minimum covers, Boolean expression verification, and group-pattern verification. The visual grouping tools show solver-generated groups on the map and let users build and validate their own groups.
 
 ## Run locally
 
@@ -27,6 +27,14 @@ Open http://localhost:8080.
 - Unlisted minterms are 0; don't-care entries are X.
 - Expression syntax: `+` for OR, adjacency or `.` for AND, apostrophe for postfix NOT, `!` for prefix NOT, and parentheses.
 - Group patterns use `0`, `1`, and `-`, in variable order. Example: `10--` for a four-variable group.
+
+## Visual grouping
+
+- **Automatic groups:** choose SOP or POS and a minimum solution to display its groups on the K-map. Each group has a matching colour chip in the solution list; overlapping groups are shown with multiple outlines.
+- **Manual groups:** enable **Select cells**, tap the cells belonging to one group, then create the group. The selection must be exactly one Boolean cube: its size is a power of two, all selected cells match one `0`/`1`/`-` pattern, and it contains only required cells plus optional don't-cares. The check is performed in minterm space, so Gray-code edge wraparound is supported.
+- **Validate manual grouping:** checks that all required 1-cells (SOP) or 0-cells (POS) are covered, no group includes a forbidden cell, and reports whether the grouping matches the solver's minimum term/literal cost.
+
+Tap cells outside selection mode to edit their values as before. Editing the function resets manual groups because they may no longer be valid.
 
 ## Minimization objective
 
