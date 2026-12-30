@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Interactive Karnaugh map solver and Boolean expression verifier with don't-care support.">
+  <title>K-Map Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">K</span><span>K-Map <b>Analyzer</b></span></a>
+    <span class="version">EARLY ACCESS · v0.1</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">BOOLEAN LOGIC WORKBENCH</p>
+      <h1>Solve it. See it. <span>Verify it.</span></h1>
+      <p class="lead">Build Karnaugh maps, minimize SOP and POS expressions, explore alternative minimum solutions, and check your handwritten work.</p>
+    </section>
+
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / FUNCTION INPUT</p><h2 id="input-title">Define your function</h2></div><span class="step">INPUT</span></div>
+      <div class="controls-grid">
+        <label>Variables<select id="variable-count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+        <label>Output form<select id="output-form"><option value="both">SOP and POS</option><option value="sop">SOP only</option><option value="pos">POS only</option></select></label>
+      </div>
+      <div class="input-grid">
+        <label>Required 1 minterms <input id="ones-input" value="0, 1, 2, 5, 7, 8, 10, 14" placeholder="e.g. 0, 1, 4, 7"></label>
+        <label>Don't-care minterms (optional) <input id="dc-input" value="3, 11, 15" placeholder="e.g. 2, 6"></label>
+      </div>
+      <p class="hint">Enter comma-separated decimal minterm indices. Unlisted indices are treated as 0. The application checks duplicates, overlaps and range errors.</p>
+      <div class="actions"><button class="primary" id="solve-btn">Generate K-map and solve</button><button class="secondary" id="example-btn">Load example</button></div>
+      <p id="input-error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel" id="map-panel" aria-labelledby="map-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / VISUALIZATION</p><h2 id="map-title">Interactive K-map</h2></div><span class="step">MAP</span></div>
+      <p class="hint">Tap a cell to cycle through 0 → 1 → X. Editing the map updates the function input.</p>
+      <div id="kmap-container" class="map-wrap"><p class="empty-state">Generate a map to begin.</p></div>
+      <div class="legend"><span><i class="swatch one"></i>1 · Required ON</span><span><i class="swatch zero"></i>0 · OFF</span><span><i class="swatch dc"></i>X · Don't-care</span></div>
+    </section>
+
+    <section class="results-grid" id="results-panel">
+      <section class="panel result-panel"><div class="section-heading"><div><p class="eyebrow">03 / MINIMIZATION</p><h2>SOP solutions</h2></div></div><div id="sop-results"><p class="empty-state">Solutions will appear here.</p></div></section>
+      <section class="panel result-panel"><div class="section-heading"><div><p class="eyebrow">04 / MINIMIZATION</p><h2>POS solutions</h2></div></div><div id="pos-results"><p class="empty-state">Solutions will appear here.</p></div></section>
+    </section>
+
+    <section class="panel" id="verify-panel" aria-labelledby="verify-title">
+      <div class="section-heading"><div><p class="eyebrow">05 / INDEPENDENT CHECK</p><h2 id="verify-title">Verify your handwritten answer</h2></div><span class="step">VERIFY</span></div>
+      <p class="hint">Enter an expression using variables A–F, apostrophe for NOT, + for OR, and adjacency or · for AND. Parentheses are supported. Example: A'B + CD.</p>
+      <div class="verify-layout"><label>Your expression<input id="expression-input" placeholder="e.g. A'B + CD"></label><label>Interpret as<select id="verify-form"><option value="sop">SOP expression</option><option value="pos">POS expression</option><option value="any">General Boolean expression</option></select></label></div>
+      <button class="primary" id="verify-expression-btn">Verify expression</button>
+      <div id="expression-report" class="report" aria-live="polite"></div>
+      <hr>
+      <h3>Verify your selected groups</h3>
+      <p class="hint">Add each group as a bit pattern in variable order (A is the most significant bit). Use 0, 1 and -; for example, 10-- represents a group of four in a four-variable map. Add one pattern per group.</p>
+      <div class="verify-layout"><label>Groups for<select id="group-form"><option value="sop">SOP (cover all 1s)</option><option value="pos">POS (cover all 0s)</option></select></label><label>Group patterns<input id="groups-input" placeholder="e.g. 1---, -0-1"></label></div>
+      <button class="secondary" id="verify-groups-btn">Verify groups</button>
+      <div id="group-report" class="report" aria-live="polite"></div>
+    </section>
+    <footer><span>K-Map Analyzer · Open educational project</span><span>Designed for learning and independent verification</span></footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
